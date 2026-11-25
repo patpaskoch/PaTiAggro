@@ -81,35 +81,47 @@ Regeln und Eintragen von Ergebnissen: [PaTiAdmin/docs/TESTING.md](https://github
 
 ## SavedVariables
 
-- [ ] PT-TANK-030 Einstellungen bleiben nach `/reload`
+- [x] PT-TANK-030 Einstellungen bleiben nach `/reload`
+  - ✅ VERIFIED 2026-11-18
+  - Owner: auf der Testseite mit „Geht“ bestätigt.
 - [x] PT-TANK-031 Einstellungen bleiben nach Relog
   - ✅ VERIFIED 2026-11-10
   - Owner: 5 Spielsitzungen mit wiederholtem Einloggen, keine Auffälligkeiten
 - [x] PT-TANK-032 Update mit alten Einstellungen: Position und Werte bleiben
   - ✅ VERIFIED 2026-11-17
   - Owner: auf der Ingame-Test-Seite „Geht“ (2026-11-17), nachgetragen 2026-11-18.
-- [ ] PT-TANK-033 „Standard wiederherstellen“ setzt die Einstellungen zurück
+- [x] PT-TANK-033 „Standard wiederherstellen“ setzt die Einstellungen zurück
+  - ✅ VERIFIED 2026-11-18
+  - Owner: auf der Testseite mit „Geht“ bestätigt.
 
 ## Sprachen
 
 - [x] PT-TANK-040 deDE: alle Texte deutsch
   - ✅ VERIFIED 2026-11-17
   - Owner: auf der Ingame-Test-Seite „Geht“ (2026-11-17), nachgetragen 2026-11-18.
-- [ ] PT-TANK-041 Sprache enUS in den Einstellungen: nach `/reload` englisch
-- [ ] PT-TANK-042 zhCN/zhTW/koKR: Englisch als Rückfall, keine Schlüsselnamen oder Kästchen
-- [ ] PT-TANK-043 Keine abgeschnittenen wichtigen Texte (deDE), auch lange Gegnernamen
+- [x] PT-TANK-041 Sprache enUS in den Einstellungen: nach `/reload` englisch
+  - ✅ VERIFIED 2026-11-18
+  - Owner: auf der Testseite mit „Geht“ bestätigt.
+- [x] PT-TANK-042 zhCN/zhTW/koKR: Englisch als Rückfall, keine Schlüsselnamen oder Kästchen
+  - ✅ VERIFIED 2026-11-18
+  - Owner: auf der Testseite mit „Geht“ bestätigt.
+- [x] PT-TANK-043 Keine abgeschnittenen wichtigen Texte (deDE), auch lange Gegnernamen
+  - ✅ VERIFIED 2026-11-18
+  - Owner: auf der Testseite mit „Geht“ bestätigt.
 
 ## Basic HUD
 
 - ~~PT-TANK-050 Eigene Gesundheit aktualisiert sich~~
   - RETIRED 2026-10-10 – eigener Lebensbalken entfernt (Owner: PaTiTank nur Bedrohung und Aggro)
-- [ ] PT-TANK-113 Kein eigener Lebensbalken mehr: oben Ziel, darunter Bedrohung, dann Aggro-Block; keine Lücke, Fenster passt
+- [x] PT-TANK-113 Kein eigener Lebensbalken mehr: oben Ziel, darunter Bedrohung, dann Aggro-Block; keine Lücke, Fenster passt
   sich an; `/pt test` ebenso
   - 🔧 FIX IMPLEMENTED 2026-10-10 (Owner: kein Lebensbalken im Tank-Addon)
   - MANUAL RETEST REQUIRED
   - Owner 2026-10-14: Anzeige zu voll („Ziel: kein Ziel ausgewählt“ doppelt) → Ziel-Zeile entfernt, siehe PT-AGGRO-017
   - 🔧 FIX IMPLEMENTED 2026-10-14
   - MANUAL RETEST REQUIRED
+  - ✅ VERIFIED 2026-11-18
+  - Owner: auf der Testseite mit „Geht“ bestätigt.
 - [x] PT-TANK-051 Aktuelles Ziel wird angezeigt und wechselt mit
   - ✅ VERIFIED 2026-11-20
   - Owner: auf der Testseite mit „Geht“ bestätigt.

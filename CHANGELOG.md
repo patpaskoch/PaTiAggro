@@ -4,6 +4,10 @@ Format: `## [Unreleased]` / `## [x.y.z] - YYYY-MM-DD` with Added, Changed, Fixed
 History before this file: `git log`.
 
 ## [Unreleased]
+### Added
+- "Hide automatically when empty" in the settings (owner 2026-11-29, as in PaTiAlerts; off by default): while the
+  window is locked and shows nothing (no enemy card, no bar on your target, no enemy row, no hint) it disappears and
+  comes back by itself. Unlocked or in test mode it stays visible; "Hide" (••• / `/paggro hide`) still wins.
 ### Changed
 - "My role: Auto" solo without a WoW role shows your own threat instead of the tank view (owner 2026-11-20): the tank
   view sent your target to PaTiAlerts as "lost" whenever it attacked someone else. In a group without roles the tank

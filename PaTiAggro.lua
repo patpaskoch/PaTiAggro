@@ -7,6 +7,7 @@ local UI, L, Logic, Aggro, Threat, Plates = ns.UI, ns.UI.L, ns.Logic, ns.Aggro, 
 
 local DB
 local testMode = false
+local hiddenByPlayer = false -- runtime only: "Hide" until /paggro show (auto-hide is separate: Logic.ShouldShow)
 local aggroEvents = {} -- event -> registered (see Events)
 
 local WIDTH, BAR_WIDTH, PAD, LINE = 280, 252, UI.Spacing.MD, 18
@@ -384,6 +385,7 @@ local function memberColor(row)
 end
 
 local applyLayout -- defined below; the sections change the window height
+local updateShown -- defined below; auto-hide while nothing is shown
 
 -- "Not the tank's target": only in the healer/damage view; test mode shows it there as an example.
 local function paintHint()
@@ -419,6 +421,7 @@ local function paintNow()
         shownMembers = #current
         if DB then applyLayout() end
     end
+    updateShown()
 end
 
 -- Test mode, tank: 6 enemies, 4 held, 1 slipping to Lyra, 1 on the healer Mira.
@@ -472,11 +475,25 @@ local function scanning()
     return not DB.collapsed or alertsApi() ~= nil
 end
 
+-- Empty = no section has anything to say. Without scans (collapsed and no PaTiAlerts) the sections are not current,
+-- so the window then counts as not empty and stays.
+updateShown = function()
+    if not DB then return end
+    local empty = scanning() and not totalShown and shownMembers == 0 and shownRows == 0 and not now.hint:IsShown()
+    window:SetShown(Logic.ShouldShow(DB, empty, testMode, hiddenByPlayer))
+end
+
 applyLayout = function()
     content:SetShown(not DB.collapsed)
     local height = placeSections()
     window:SetHeight(DB.collapsed and UI.Sizes.HeaderHeight or UI.Sizes.HeaderHeight + height + BOTTOM)
     window:SetTestMode(testMode)
+    updateShown()
+end
+
+local function setLocked(locked)
+    window:SetLocked(locked)
+    updateShown()
 end
 
 local SELF_COLOR = { GOOD = "Text", WARNING = "Warning", DANGER = "Danger", AGGRO = "Danger", UNKNOWN = "TextMuted" }
@@ -615,6 +632,7 @@ local function paintAggro()
         shownRows, totalShown, totalHeight = count, hasTotal, height
         applyLayout() -- no secure frames: resizing is fine in combat
     end
+    updateShown()
 end
 
 -- A plate got a new unit or lost it: drop its number from the plate AND from the panel row at once, so no row keeps
@@ -688,11 +706,15 @@ local function buildSettings()
     }))
     modal:AddControls(UI.CreateCheckbox(modal, "LOCK_WINDOW", {
         get = function() return window:IsLocked() end,
-        set = function(locked) window:SetLocked(locked) end,
+        set = setLocked,
     }), UI.CreateCheckbox(modal, "MARK_PLATES", {
         get = function() return DB.markPlates end,
         set = function(mark) DB.markPlates = mark; paintAll() end,
+    }), UI.CreateCheckbox(modal, "AUTO_HIDE", {
+        get = function() return DB.autoHide end,
+        set = function(on) DB.autoHide = on; updateShown() end,
     }))
+    modal:AddLabel("AUTO_HIDE_TIP")
     UI.AddWindowSettings(modal, window) -- panel opacity + snapping (PaTiShared)
     modal:Finish(function()
         Logic.RestoreDefaults(DB)
@@ -701,7 +723,7 @@ local function buildSettings()
         UI.SetLanguage(DB.language)
         window:SetLocked(DB.locked)
         window:SetScale(DB.scale)
-        applyLayout()
+        applyLayout() -- also auto-hide (back to off)
         paintAll()
     end)
 end
@@ -726,13 +748,16 @@ local function toggleCollapsed()
 end
 
 local function setShown(shown, quiet) -- no secure frames: fine in combat
-    window:SetShown(shown)
+    hiddenByPlayer = not shown
+    updateShown()
     if not shown and not quiet then say("HIDDEN_HINT") end
     return true
 end
 
 -- Optional PaTiSuite control panel: the same rules as the commands, without chat lines (false = not possible now).
+-- "Shown" means "not hidden by you": an auto-hidden empty window still counts as on.
 window.suiteSetShown = function(shown) return setShown(shown, true) end
+window.suiteIsShown = function() return not hiddenByPlayer end
 
 local function resetPosition()
     DB.point, DB.relativePoint, DB.x, DB.y = nil, nil, nil, nil
@@ -761,18 +786,20 @@ local function printDebug()
             aggroEventsOk("UNIT_TARGET")),
         ("Role: setting %s · group role %s · other tank %s · view %s"):format(tostring(DB.myRole),
             tostring(Threat.PlayerRole() or "none"), tostring(Threat.OtherTank()), tostring(role)),
+        ("Window: hidden by you %s · auto-hide %s · locked %s · shown %s"):format(hiddenByPlayer and "yes" or "no",
+            DB.autoHide and "on" or "off", window:IsLocked() and "yes" or "no", window:IsShown() and "yes" or "no"),
         ("Last caught errors: threat API %s · PaTiAlerts %s"):format(Threat.lastError or "none",
             alertsError or "none"),
     }) do print("  " .. line) end
 end
 
 local COMMANDS = {
-    [""] = function() setShown(not window:IsShown()) end,
+    [""] = function() setShown(hiddenByPlayer) end, -- toggles "hidden by you"; auto-hide stays as it is
     show = function() setShown(true) end,
     hide = function() setShown(false) end,
     test = toggleTestMode,
-    lock = function() window:SetLocked(true) end,
-    unlock = function() window:SetLocked(false) end,
+    lock = function() setLocked(true) end,
+    unlock = function() setLocked(false) end,
     reset = resetPosition,
     settings = openSettings,
     debug = printDebug,
@@ -791,7 +818,7 @@ window:SetMenu(function()
     if not DB then return {} end
     return {
         { text = "SETTINGS", onClick = openSettings },
-        { text = window:IsLocked() and "UNLOCK" or "LOCK", onClick = function() window:SetLocked(not window:IsLocked()) end },
+        { text = window:IsLocked() and "UNLOCK" or "LOCK", onClick = function() setLocked(not window:IsLocked()) end },
         { text = DB.collapsed and "EXPAND" or "COLLAPSE", onClick = toggleCollapsed },
         { text = "TEST_MODE", checked = testMode, onClick = toggleTestMode },
         { text = "HIDE", onClick = function() setShown(false) end },

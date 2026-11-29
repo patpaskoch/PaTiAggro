@@ -31,6 +31,27 @@ describe("Logic.Migrate", function()
     end)
 end)
 
+describe("Logic auto-hide (owner 2026-11-29)", function()
+    it("is off for a new character, a saved value stays, junk becomes off", function()
+        local Logic = load()
+        assert.is_false(Logic.Migrate(nil).autoHide)
+        assert.is_true(Logic.Migrate({ schema = 1, autoHide = true }).autoHide)
+        assert.is_false(Logic.Migrate({ autoHide = "yes" }).autoHide)
+        assert.is_false(Logic.RestoreDefaults(Logic.Migrate({ autoHide = true })).autoHide)
+    end)
+
+    it("hides only when on, empty, locked and not in test mode; hidden by you always wins", function()
+        local Logic = load()
+        local db = { autoHide = true, locked = true }
+        assert.is_false(Logic.ShouldShow(db, true, false, false))
+        assert.is_true(Logic.ShouldShow(db, false, false, false)) -- something to show
+        assert.is_true(Logic.ShouldShow(db, true, true, false)) -- test mode
+        assert.is_true(Logic.ShouldShow({ autoHide = true, locked = false }, true, false, false)) -- unlocked: to place it
+        assert.is_true(Logic.ShouldShow({ autoHide = false, locked = true }, true, false, false))
+        assert.is_false(Logic.ShouldShow({ autoHide = false, locked = false }, false, false, true))
+    end)
+end)
+
 describe("Logic.RestoreDefaults", function()
     it("resets settings and keeps the position", function()
         local db = load().RestoreDefaults({ x = 5, y = 6, locked = true, scale = 1.5, collapsed = true })

@@ -367,3 +367,13 @@ Panel-Zeilen sind nicht klickbar (technisch blockiert, F17) und werden nicht get
 - [ ] PT-AGGRO-043 Solo mit „Meine Rolle: Auto“ (Owner 2026-11-20: das Ziel stand in PaTiAlerts): `/paggro debug`
   zeigt „view DAMAGER“; die Gegnerkarten zeigen deine Prozent, kein „x / y“; greift dein Ziel jemand anderen an
   (anderer Spieler, Wache), erscheint nichts in PaTiAlerts; mit „Meine Rolle: Tank“ wieder die Tank-Ansicht
+
+## Automatisch ausblenden (2026-11-29)
+
+- [ ] PT-AGGRO-044 Einstellungen → „Automatisch ausblenden, wenn leer“ an, Fenster gesperrt, kein Ziel, kein Kampf:
+  das PaTiAggro-Fenster verschwindet; ein Gegner anvisieren oder angegriffen werden: es erscheint von selbst wieder;
+  wieder leer: weg
+- [ ] PT-AGGRO-045 Auto-Ausblenden an, aber Fenster entsperrt (oder Testmodus an): das leere Fenster bleibt sichtbar;
+  wieder sperren: verschwindet; die Einstellung bleibt nach `/reload`; Standard bei einem neuen Charakter: aus
+- [ ] PT-AGGRO-046 Auto-Ausblenden an und gerade ausgeblendet: in PaTiSuite gilt PaTiAggro weiter als „an“; über
+  PaTiSuite oder `/paggro hide` ausgeschaltet bleibt es auch mit Gegnern weg, bis `/paggro show`

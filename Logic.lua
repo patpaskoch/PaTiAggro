@@ -17,6 +17,7 @@ Logic.DEFAULTS = {
     language = "auto",
     markPlates = true, -- "!" above the nameplate of a lost / barely held enemy (Plates.lua)
     myRole = "AUTO", -- AUTO | TANK | HEALER | DAMAGER: which view (owner 2026-10-14); AUTO = the group role, else TANK
+    autoHide = false, -- opt-in (owner 2026-11-29, as in PaTiAlerts): hide the window while it shows nothing
 }
 
 -- 0.1.0 saved x, y (CENTER offsets) and locked; they are kept as they are, so the window stays where it was
@@ -32,6 +33,7 @@ function Logic.Migrate(db)
     local knownTheme = { default = true, woforever = true, dracula = true, softfantasy = true }
     if not knownTheme[db.theme] then db.theme = "default" end
     if not Logic.ROLE_SET[db.myRole] then db.myRole = "AUTO" end
+    if type(db.autoHide) ~= "boolean" then db.autoHide = Logic.DEFAULTS.autoHide end
     db.schema = Logic.SCHEMA
     return db
 end
@@ -40,6 +42,14 @@ end
 function Logic.RestoreDefaults(db)
     for key, value in pairs(Logic.DEFAULTS) do db[key] = value end
     return db
+end
+
+-- Should the window be visible? Hidden by the player wins; otherwise auto-hide only when there is nothing to show,
+-- the window is locked (an unlocked window stays so it can be placed) and test mode is off (same rule as PaTiAlerts).
+function Logic.ShouldShow(db, empty, testMode, hiddenByPlayer)
+    if hiddenByPlayer then return false end
+    if db.autoHide and empty and db.locked and not testMode then return false end
+    return true
 end
 
 -- Value for the threat bar (0-100). A secret value is returned unchanged: it may only be handed to the

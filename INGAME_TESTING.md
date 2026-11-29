@@ -62,9 +62,10 @@ Regeln und Eintragen von Ergebnissen: [PaTiAdmin/docs/TESTING.md](https://github
 - [x] PT-TANK-015 Einstellungen öffnen (`/pt settings` und •••) und speichern
   - ✅ VERIFIED 2026-11-10
   - Owner: auf der Ingame-Testseite als „Geht“ abgehakt.
-- [x] PT-TANK-016 Collapse/Expand über •••, Zustand bleibt nach `/reload`
+- ~~PT-TANK-016 Collapse/Expand über •••, Zustand bleibt nach `/reload`~~
   - ✅ VERIFIED 2026-11-10
   - Owner: auf der Ingame-Testseite als „Geht“ abgehakt.
+  - RETIRED 2026-11-29 – Owner: Einklappen/Ausklappen nicht mehr im •••-Menü, nur über den Pfeil oben rechts (seit 2026-11-25); geprüft durch PT-SUITE-170
 - [x] PT-TANK-017 Test Mode `/pt test`: 6 Gegner, „5 / 6“, Ghul → Heiler, Zombie knapp; Zeilen `1 Ghul`, `2 Zombie`
   ohne Namensschild-Nummern
   - ✅ VERIFIED 2026-11-18

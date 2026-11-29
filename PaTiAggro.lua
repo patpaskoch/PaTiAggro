@@ -704,13 +704,17 @@ local function buildSettings()
         get = function() return DB.scale end,
         set = function(scale) DB.scale = scale; window:SetScale(scale) end,
     }))
-    modal:AddControls(UI.CreateCheckbox(modal, "LOCK_WINDOW", {
+    -- One checkbox per line: AddControls takes two (a third was never shown, owner 2026-11-29) and the right column
+    -- cut "Problem-Gegner am Namensschild nummerieren".
+    modal:AddControl(UI.CreateCheckbox(modal, "LOCK_WINDOW", {
         get = function() return window:IsLocked() end,
         set = setLocked,
-    }), UI.CreateCheckbox(modal, "MARK_PLATES", {
+    }))
+    modal:AddControl(UI.CreateCheckbox(modal, "MARK_PLATES", {
         get = function() return DB.markPlates end,
         set = function(mark) DB.markPlates = mark; paintAll() end,
-    }), UI.CreateCheckbox(modal, "AUTO_HIDE", {
+    }))
+    modal:AddControl(UI.CreateCheckbox(modal, "AUTO_HIDE", {
         get = function() return DB.autoHide end,
         set = function(on) DB.autoHide = on; updateShown() end,
     }))

@@ -373,10 +373,11 @@ Panel-Zeilen sind nicht klickbar (technisch blockiert, F17) und werden nicht get
 - [ ] PT-AGGRO-044 Einstellungen → „Automatisch ausblenden, wenn leer“ an, Fenster gesperrt, kein Ziel, kein Kampf:
   das PaTiAggro-Fenster verschwindet; ein Gegner anvisieren oder angegriffen werden: es erscheint von selbst wieder;
   wieder leer: weg
-- [ ] PT-AGGRO-045 Auto-Ausblenden an, aber Fenster entsperrt (oder Testmodus an): das leere Fenster bleibt sichtbar;
-  wieder sperren: verschwindet; die Einstellung bleibt nach `/reload`; Standard bei einem neuen Charakter: aus
+- ~~PT-AGGRO-045 Auto-Ausblenden an, aber Fenster entsperrt (oder Testmodus an): das leere Fenster bleibt sichtbar; wieder sperren: verschwindet; die Einstellung bleibt nach `/reload`; Standard bei einem neuen Charakter: aus~~
+  - RETIRED 2026-11-29 – Owner: Auto-Ausblenden wirkt jetzt auch entsperrt; ersetzt durch PT-AGGRO-048
 - [ ] PT-AGGRO-046 Auto-Ausblenden an und gerade ausgeblendet: in PaTiSuite gilt PaTiAggro weiter als „an“; über
   PaTiSuite oder `/paggro hide` ausgeschaltet bleibt es auch mit Gegnern weg, bis `/paggro show`
 - [ ] PT-AGGRO-047 Einstellungen (Owner 2026-11-29: Häkchen fehlte): „Fenster sperren“, „Problem-Gegner am
   Namensschild nummerieren“ und „Automatisch ausblenden, wenn leer“ stehen je in einer eigenen Zeile, nichts
   abgeschnitten, darunter der kurze Hinweis ganz lesbar; auch auf Englisch
+- [ ] PT-AGGRO-048 „Automatisch ausblenden, wenn leer“ an, „Fenster sperren“ AUS, nichts zu melden: das Fenster ist ganz weg (auch keine leere Kopfzeile); sobald etwas kommt, erscheint es; Testmodus an: das leere Fenster ist zum Verschieben da

@@ -45,10 +45,10 @@ function Logic.RestoreDefaults(db)
 end
 
 -- Should the window be visible? Hidden by the player wins; otherwise auto-hide only when there is nothing to show,
--- the window is locked (an unlocked window stays so it can be placed) and test mode is off (same rule as PaTiAlerts).
+-- and test mode is off, locked or not (owner 2026-11-29; to place it: test mode). Same rule as PaTiAlerts.
 function Logic.ShouldShow(db, empty, testMode, hiddenByPlayer)
     if hiddenByPlayer then return false end
-    if db.autoHide and empty and db.locked and not testMode then return false end
+    if db.autoHide and empty and not testMode then return false end
     return true
 end
 

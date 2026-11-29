@@ -40,13 +40,13 @@ describe("Logic auto-hide (owner 2026-11-29)", function()
         assert.is_false(Logic.RestoreDefaults(Logic.Migrate({ autoHide = true })).autoHide)
     end)
 
-    it("hides only when on, empty, locked and not in test mode; hidden by you always wins", function()
+    it("hides only when on, empty and not in test mode; hidden by you always wins", function()
         local Logic = load()
         local db = { autoHide = true, locked = true }
         assert.is_false(Logic.ShouldShow(db, true, false, false))
         assert.is_true(Logic.ShouldShow(db, false, false, false)) -- something to show
         assert.is_true(Logic.ShouldShow(db, true, true, false)) -- test mode
-        assert.is_true(Logic.ShouldShow({ autoHide = true, locked = false }, true, false, false)) -- unlocked: to place it
+        assert.is_false(Logic.ShouldShow({ autoHide = true, locked = false }, true, false, false)) -- unlocked too (2026-11-29)
         assert.is_true(Logic.ShouldShow({ autoHide = false, locked = true }, true, false, false))
         assert.is_false(Logic.ShouldShow({ autoHide = false, locked = false }, false, false, true))
     end)

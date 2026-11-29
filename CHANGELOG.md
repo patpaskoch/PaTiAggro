@@ -1,6 +1,9 @@
 # Changelog
 
 Format: `## [Unreleased]` / `## [x.y.z] - YYYY-MM-DD` with Added, Changed, Fixed, Removed, Known Issues.
+### Changed
+- "Hide automatically when empty" works whether the window is locked or not (owner 2026-11-29: the empty header bar
+  stayed while unlocked). To move the empty window, turn on test mode.
 History before this file: `git log`.
 
 ## [Unreleased]

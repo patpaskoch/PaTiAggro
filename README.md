@@ -43,7 +43,7 @@ Whether you're tanking, healing or dealing damage, knowing who has aggro makes a
 ## Settings
 
 `/paggro settings` or ••• → Settings: language, my role, scale, window lock, numbers on nameplates on/off (off: no
-numbers at all), hide automatically when empty (only while locked; off by default).
+numbers at all), hide automatically when empty (off by default; to move the empty window, turn on test mode).
 - **Window:** panel opacity (30–100 %)
 
 ## Feature details
